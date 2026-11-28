@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veszek fát – Fas'</title>
+    <link rel="stylesheet" href="style/index.css">
+    <link rel="stylesheet" href="style/order.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dynalight&family=Lora:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<header>
+    <nav>
+        <a href="index.html">Főoldal</a>
+        <a href="index.html#desc">Miért mi?</a>
+        <a href="index.html#recommends">Ajánlatok</a>
+        <a href="index.html#delivery">Szállítás</a>
+        <a href="fak.html" class="nav-button">Veszek fát</a>
+    </nav>
+</header>
+
+<main class="order-page">
+    <h1 class="order-title">Kérj ajánlatot</h1>
+    <p class="order-lead">Töltsd ki az űrlapot, és e-mailben visszaigazoljuk a megrendelésedet.</p>
+
+    <section class="order-card" id="order-card">
+        <form id="order-form" novalidate>
+            <!-- spam csapda: emberek nem látják -->
+            <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+            <div class="field">
+                <label for="name">Név</label>
+                <input id="name" name="name" type="text" autocomplete="name" required>
+                <span class="error" id="err-name"></span>
+            </div>
+
+            <div class="row">
+                <div class="field">
+                    <label for="email">E-mail-cím</label>
+                    <input id="email" name="email" type="email" autocomplete="email" required>
+                    <span class="error" id="err-email"></span>
+                </div>
+                <div class="field">
+                    <label for="phone">Telefonszám</label>
+                    <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+36 30 123 4567">
+                    <span class="error" id="err-phone"></span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="field">
+                    <label for="tree">Melyik fát kéred?</label>
+                    <select id="tree" name="tree" required>
+                        <option value="">Válassz…</option>
+                        <option>Vérlevelű juhar</option>
+                        <option>Vérszilva</option>
+                        <option>Kajszibarack</option>
+                        <option>Még nem tudom, kérek tanácsot</option>
+                    </select>
+                    <span class="error" id="err-tree"></span>
+                </div>
+                <div class="field">
+                    <label for="qty">Darabszám</label>
+                    <input id="qty" name="qty" type="number" min="1" max="500" value="1" required>
+                    <span class="error" id="err-qty"></span>
+                </div>
+            </div>
+
+            <label class="check">
+                <input type="checkbox" id="delivery" name="delivery">
+                <span>Szállítást is kérek</span>
+            </label>
+
+            <div class="field" id="address-field" hidden>
+                <label for="address">Szállítási cím</label>
+                <input id="address" name="address" type="text" autocomplete="street-address" placeholder="Irányítószám, település, utca, házszám">
+                <span class="error" id="err-address"></span>
+            </div>
+
+            <div class="field">
+                <label for="message">Megjegyzés</label>
+                <textarea id="message" name="message" rows="4" placeholder="Pl. talajtípus, ültetés helye, kívánt méret"></textarea>
+            </div>
+
+            <button type="submit" class="hero-button order-submit" id="submit-btn">Ajánlatot kérek</button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="success" id="success" hidden>
+            <h2>Köszönjük, megkaptuk!</h2>
+            <p>A visszaigazolást elküldtük ide: <strong id="success-email"></strong>. Ha pár percen belül nem látod, nézd meg a levélszemét mappát is.</p>
+            <a class="hero-button order-submit" href="index.html">Vissza a főoldalra</a>
+        </div>
+    </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"></script>
+<script src="script/order.js"></script>
+</body>
+</html>

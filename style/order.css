@@ -1,0 +1,54 @@
+.order-page { width: min(92%, 720px); margin: 0 auto; padding: 3rem 0 5rem; }
+
+.order-title {
+    font-family: "Dynalight", cursive;
+    font-size: clamp(2.5rem, 7vw, 4.5rem);
+    text-align: center;
+    margin: 0 0 .5rem;
+}
+.order-lead { text-align: center; margin: 0 0 2rem; font-size: 1.1rem; }
+
+.order-card {
+    background: white;
+    border: 3px solid black;
+    border-radius: 20px;
+    box-shadow: 12px 12px black;
+    padding: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.field { display: flex; flex-direction: column; gap: .35rem; margin-bottom: 1.1rem; flex: 1; min-width: 0; }
+.row { display: flex; gap: 1rem; }
+@media (max-width: 560px) { .row { flex-direction: column; gap: 0; } }
+
+.field label { font-weight: 700; }
+.field input, .field select, .field textarea {
+    font: inherit;
+    padding: .65rem .8rem;
+    border: 2px solid black;
+    border-radius: 10px;
+    background: #fffdf5;
+    width: 100%;
+}
+.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible,
+.check input:focus-visible {
+    outline: 3px solid #FFBF00;
+    outline-offset: 2px;
+}
+.field.invalid input, .field.invalid select { border-color: #b3261e; }
+.error { color: #b3261e; font-size: .9rem; min-height: 0; }
+
+.check { display: flex; align-items: center; gap: .6rem; margin-bottom: 1.1rem; cursor: pointer; font-weight: 700; }
+.check input { width: 1.2rem; height: 1.2rem; accent-color: #114F11; }
+
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+.order-submit { width: 100%; text-align: center; padding: 1rem; font-size: 1.1rem; cursor: pointer; font-family: Arial; }
+button.order-submit:disabled { opacity: .6; cursor: wait; }
+
+.form-status { margin: 1rem 0 0; text-align: center; min-height: 1.4em; }
+.form-status.is-error { color: #b3261e; font-weight: 700; }
+
+.success { text-align: center; }
+.success h2 { font-family: "Dynalight", cursive; font-size: clamp(2rem, 6vw, 3.2rem); margin: 0 0 1rem; }
+.success p { margin: 0 0 1.5rem; line-height: 1.6; }
+.success .hero-button { text-decoration: none; width: auto; display: inline-block; padding: 1rem 2rem; }
