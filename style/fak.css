@@ -2,6 +2,7 @@
 body{
     background: linear-gradient(90deg, oklch(35.04% 0.0902 51.89) 0.000% 14.286%, oklch(42.91% 0.1047 56.25) 14.286% 28.571%, oklch(57.48% 0.1157 63.66) 28.571% 42.857%, oklch(65.75% 0.1185 68.94) 42.857% 57.143%, oklch(61.02% 0.1199 65.77) 57.143% 71.429%, oklch(46.06% 0.0978 56.26) 71.429% 85.714%, oklch(31.10% 0.0703 47.80) 85.714% 100.000%);
     margin: auto;
+    margin-bottom: 20px;
 }
 body .card, body .cardorokszoldek, body .cardgyumolcs{
     margin: 20px;
@@ -9,14 +10,29 @@ body .card, body .cardorokszoldek, body .cardgyumolcs{
     font-family: "Dynalight", cursive;
 }
 
-p{
+a{
+    text-decoration: none;
+}
+
+.card a{
+        color: rgb(45, 223, 0);
+}
+.cardorokszoldek a{
+        color: rgb(0, 204, 240);
+}
+.cardgyumolcs a{
+        color: rgb(236, 1, 1);
+}
+
+a p{
     background: #00000073;
     border-radius: 20px;
     margin: 5px;
     padding: 5px;
     transition: 0.5s;
 }
-p:hover{
+
+a p:hover{
     scale: (1.07);
     box-shadow: 5px 5px black;
     background-color: white;
@@ -24,6 +40,43 @@ p:hover{
     color: black;
 }
 
+footer{
+    grid-area: footer;
+}
+
+
+
+
+.nav-button{
+    background-color: #c79501;
+    color: black;
+    border: 2px solid black;
+    border-radius: 10px;
+
+    box-shadow: 0px 0px black;
+    transition: filter 0.25s, box-shadow 0.2s;
+    text-decoration: none;
+    font-size: 30px;
+    align-self: center;
+    height: 50px;
+    text-align: center;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    width: 100%;
+    font-weight: bold;
+    font-family: "Dynalight", cursive;
+}
+
+.nav-button:hover {
+    box-shadow: 10px 10px black;
+
+
+}
+
+.nav-button:active {
+    filter: brightness(85%);
+    box-shadow: 0px 0px;
+}
 
 .grid-layout{
     display:grid;
@@ -31,8 +84,31 @@ p:hover{
     grid-template-areas:
                         "header header header"
                         "card1 card2 card3";
+                        
     gap: 20px;
 }
+
+@media (max-width: 1100px) {
+    .grid-layout{
+        grid-template-columns: 1fr;
+        grid-template-areas:
+                            "header"
+                            "card1"
+                            "card2"
+                            "card3";
+    }
+    .nav-button{
+        margin-left: 50px;
+        margin-right: 50px;
+        width: 88%;
+    }
+    body .card, body .cardorokszoldek, body .cardgyumolcs{
+        margin-left: 50px;
+        margin-right: 50px;
+    }
+}
+
+
 header{
     grid-area: header;
     text-align: center;
@@ -150,7 +226,7 @@ img {
 
 .hero {
     position: relative;
-    height: 200px;
+    height: 400px;
     width: 100%;
     overflow: hidden;
     margin: 0px;
@@ -166,12 +242,17 @@ img {
     align-self: center;
     text-align: center;
     background-color: white;
-    width: 50vh;
-    height: auto;
+    width: 80vh;
+    height: 20vh;
     border-radius: 20px;
     box-shadow: 20px 20px;
+    padding-top: 25px;
 }
+
+
 .hero-box h1{
     font-family: "Dynalight", cursive;
     font-size: 50px;
+    text-decoration: none;
 }
+
