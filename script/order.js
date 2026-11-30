@@ -8,21 +8,21 @@ const EMAILJS = {
 const SITE_URL = "https://nyikikrisz.github.io/faiskola11";
 
 const TREE_IMAGES = {
-    "Cseresznye": "cseresznye.png",
-    "Kajszibarack": "kajszibarack.png",
-    "Almafa": "almafa.png",
-    "Smaragd tuja": "smaragdtuja.png",
-    "Leyland-ciprus": "layland-ciprus.png",
-    "Ezüstfenyő": "ezustfenyo.png",
-    "Gömbjuhar": "gombjuhar.png",
-    "Vérlevelű juhar": "verlevelujuhar.png",
-    "Japán díszcseresznye": "japancseresznye.png",
+    "Cseresznye": "cseresznye-prunus-avium.png",
+    "Kajszibarack": "kajszibarack-prunus-armeniaca.png",
+    "Almafa": "almafa-malus-domestica.png",
+    "Smaragd tuja": "smaragd-tuja-thuja-occidentalis-smaragd.png",
+    "Leyland-ciprus": "leyland-ciprus-cupressocyparis-leylandii.png",
+    "Ezüstfenyő": "ezustfenyo-picea-pungens-glauca.png",
+    "Gömbjuhar": "gombjuhar-acer-platanoides-globosum.png",
+    "Vérlevelű juhar": "verlevelu-juhar.png",
+    "Japán díszcseresznye": "japan-diszcseresznye.png",
     "Vérszilva": "verszilva.png",
-    "Gömb szivarfa": "gombszivar.png",
-    "Selyemakác": "selyemakác.png",
-    "Liliomfa / Magnólia": "lilliomfa.png",
-    "Ezüst hárs": "ezusthars.png",
-    "Szomorú fűz": "szomorufuz.png",
+    "Gömb szivarfa": "gomb-szivarfa.png",
+    "Selyemakác": "selyemakac.png",
+    "Liliomfa / Magnólia": "liliomfa-magnolia.png",
+    "Ezüst hárs": "ezust-hars.png",
+    "Szomorú fűz": "szomoru-fuz.png",
 };
 
 if (typeof emailjs === "undefined") {
