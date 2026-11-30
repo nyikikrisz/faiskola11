@@ -1,3 +1,4 @@
+// ====== EmailJS beállítások (emailjs.com → Account / Email Services / Email Templates) ======
 const EMAILJS = {
     publicKey:  "HLkMENyhmISBe11eA",
     serviceId:  "service_21nme7d",
@@ -5,10 +6,11 @@ const EMAILJS = {
 };
 // ============================================================================================
 
-
+// A weboldalad nyilvános címe (pl. "https://fas.example.hu"). Az e-mailben a fa képe és a
+// "Vissza a főoldalra" gomb ebből áll össze – ha üres, ezek egyszerűen kimaradnak.
 const SITE_URL = "";
 
-
+// A <select> szövege → kép a kepek/ mappában
 const TREE_IMAGES = {
     "Cseresznye": "cseresznye.png",
     "Kajszibarack": "kajszibarack.png",
@@ -27,7 +29,11 @@ const TREE_IMAGES = {
     "Szomorú fűz": "szomorufuz.png",
 };
 
-emailjs.init({ publicKey: EMAILJS.publicKey });
+if (typeof emailjs === "undefined") {
+    console.error("Az EmailJS könyvtár nem töltődött be (nézd meg a <script> sort az order.html-ben).");
+} else {
+    emailjs.init({ publicKey: EMAILJS.publicKey });
+}
 
 const form = document.getElementById("order-form");
 const btn = document.getElementById("submit-btn");
@@ -72,7 +78,20 @@ form.addEventListener("submit", async (e) => {
     status.textContent = "";
     status.classList.remove("is-error");
 
-    if (form.elements.website.value) return; 
+    if (form.elements.website.value) {
+        console.warn("A rejtett spamcsapda-mező ki van töltve, ezért nem küldtem el.");
+        return; // bot
+    }
+    if (typeof emailjs === "undefined") {
+        status.textContent = "Az e-mail-küldő nem töltődött be. Frissítsd az oldalt, vagy ellenőrizd az internetkapcsolatot.";
+        status.classList.add("is-error");
+        return;
+    }
+    if (EMAILJS.templateId.startsWith("IDE_")) {
+        status.textContent = "Hiba: az order.js-ben még nincs beírva az EmailJS template ID.";
+        status.classList.add("is-error");
+        return;
+    }
     if (!validate()) return;
 
     // egyszerű időkorlát: ne lehessen percenként sokat küldeni
@@ -87,7 +106,8 @@ form.addEventListener("submit", async (e) => {
     const base = SITE_URL.trim().replace(/\/+$/, "");
     const treeFile = TREE_IMAGES[f.tree.value];
     const params = {
-        to_email: f.email.value.trim(),   
+        to_email: f.email.value.trim(),   // a sablonban: To Email = {{to_email}}
+        name: f.name.value.trim(),
         phone: f.phone.value.trim() || "—",
         tree: f.tree.value,
         qty: f.qty.value,
@@ -98,7 +118,7 @@ form.addEventListener("submit", async (e) => {
             year: "numeric", month: "long", day: "numeric",
             hour: "2-digit", minute: "2-digit",
         }),
-        
+        // az e-mailben csak teljes (https://…) cím működik, ezért kell a SITE_URL
         tree_image: base && treeFile ? `${base}/kepek/${encodeURIComponent(treeFile)}` : "",
         site_url: base ? base + "/" : "",
     };
@@ -114,8 +134,8 @@ form.addEventListener("submit", async (e) => {
         document.getElementById("success").hidden = false;
         document.getElementById("order-card").scrollIntoView({ behavior: "smooth", block: "start" });
     } catch (err) {
-        console.error(err);
-        status.textContent = "Nem sikerült elküldeni. Próbáld újra, vagy írj nekünk e-mailben.";
+        console.error("EmailJS hiba:", err?.status, err?.text || err);
+        status.textContent = "Nem sikerült elküldeni (" + (err?.text || err?.message || "ismeretlen hiba") + "). Próbáld újra, vagy írj nekünk e-mailben.";
         status.classList.add("is-error");
         btn.disabled = false;
         btn.textContent = "Ajánlatot kérek";
