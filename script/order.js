@@ -1,16 +1,12 @@
-// ====== EmailJS beállítások (emailjs.com → Account / Email Services / Email Templates) ======
+
 const EMAILJS = {
     publicKey:  "HLkMENyhmISBe11eA",
     serviceId:  "service_21nme7d",
     templateId: "template_j8mzzfy",
 };
-// ============================================================================================
 
-// A weboldalad nyilvános címe (pl. "https://fas.example.hu"). Az e-mailben a fa képe és a
-// "Vissza a főoldalra" gomb ebből áll össze – ha üres, ezek egyszerűen kimaradnak.
-const SITE_URL = "";
+const SITE_URL = "https://nyikikrisz.github.io/faiskola11";
 
-// A <select> szövege → kép a kepek/ mappában
 const TREE_IMAGES = {
     "Cseresznye": "cseresznye.png",
     "Kajszibarack": "kajszibarack.png",
@@ -80,7 +76,7 @@ form.addEventListener("submit", async (e) => {
 
     if (form.elements.website.value) {
         console.warn("A rejtett spamcsapda-mező ki van töltve, ezért nem küldtem el.");
-        return; // bot
+        return;
     }
     if (typeof emailjs === "undefined") {
         status.textContent = "Az e-mail-küldő nem töltődött be. Frissítsd az oldalt, vagy ellenőrizd az internetkapcsolatot.";
@@ -94,7 +90,7 @@ form.addEventListener("submit", async (e) => {
     }
     if (!validate()) return;
 
-    // egyszerű időkorlát: ne lehessen percenként sokat küldeni
+
     const last = Number(localStorage.getItem("lastOrder") || 0);
     if (Date.now() - last < 60_000) {
         status.textContent = "Kérjük, várj egy percet az újabb küldés előtt.";
@@ -106,7 +102,7 @@ form.addEventListener("submit", async (e) => {
     const base = SITE_URL.trim().replace(/\/+$/, "");
     const treeFile = TREE_IMAGES[f.tree.value];
     const params = {
-        to_email: f.email.value.trim(),   // a sablonban: To Email = {{to_email}}
+        to_email: f.email.value.trim(),   
         name: f.name.value.trim(),
         phone: f.phone.value.trim() || "—",
         tree: f.tree.value,
@@ -118,7 +114,6 @@ form.addEventListener("submit", async (e) => {
             year: "numeric", month: "long", day: "numeric",
             hour: "2-digit", minute: "2-digit",
         }),
-        // az e-mailben csak teljes (https://…) cím működik, ezért kell a SITE_URL
         tree_image: base && treeFile ? `${base}/kepek/${encodeURIComponent(treeFile)}` : "",
         site_url: base ? base + "/" : "",
     };
