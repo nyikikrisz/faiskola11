@@ -1,10 +1,31 @@
-// ====== EmailJS beállítások (emailjs.com → Account / Email Services / Email Templates) ======
 const EMAILJS = {
-    publicKey:  "IDE_A_PUBLIC_KEY",
-    serviceId:  "IDE_A_SERVICE_ID",
-    templateId: "IDE_A_TEMPLATE_ID",
+    publicKey:  "HLkMENyhmISBe11eA",
+    serviceId:  "service_21nme7d",
+    templateId: "template_j8mzzfy",
 };
 // ============================================================================================
+
+
+const SITE_URL = "";
+
+
+const TREE_IMAGES = {
+    "Cseresznye": "cseresznye.png",
+    "Kajszibarack": "kajszibarack.png",
+    "Almafa": "almafa.png",
+    "Smaragd tuja": "smaragdtuja.png",
+    "Leyland-ciprus": "layland-ciprus.png",
+    "Ezüstfenyő": "ezustfenyo.png",
+    "Gömbjuhar": "gombjuhar.png",
+    "Vérlevelű juhar": "verlevelujuhar.png",
+    "Japán díszcseresznye": "japancseresznye.png",
+    "Vérszilva": "verszilva.png",
+    "Gömb szivarfa": "gombszivar.png",
+    "Selyemakác": "selyemakác.png",
+    "Liliomfa / Magnólia": "lilliomfa.png",
+    "Ezüst hárs": "ezusthars.png",
+    "Szomorú fűz": "szomorufuz.png",
+};
 
 emailjs.init({ publicKey: EMAILJS.publicKey });
 
@@ -51,7 +72,7 @@ form.addEventListener("submit", async (e) => {
     status.textContent = "";
     status.classList.remove("is-error");
 
-    if (form.elements.website.value) return; // bot
+    if (form.elements.website.value) return; 
     if (!validate()) return;
 
     // egyszerű időkorlát: ne lehessen percenként sokat küldeni
@@ -63,16 +84,23 @@ form.addEventListener("submit", async (e) => {
     }
 
     const f = form.elements;
+    const base = SITE_URL.trim().replace(/\/+$/, "");
+    const treeFile = TREE_IMAGES[f.tree.value];
     const params = {
-        to_email: f.email.value.trim(),   // a sablonban: To Email = {{to_email}}
-        name: f.name.value.trim(),
+        to_email: f.email.value.trim(),   
         phone: f.phone.value.trim() || "—",
         tree: f.tree.value,
         qty: f.qty.value,
-        delivery: delivery.checked ? "Igen" : "Nem",
-        address: delivery.checked ? f.address.value.trim() : "—",
+        delivery_info: delivery.checked ? "Igen – " + f.address.value.trim() : "Nem",
         message: f.message.value.trim() || "—",
         order_id: "FAS-" + Date.now().toString(36).toUpperCase(),
+        order_date: new Date().toLocaleString("hu-HU", {
+            year: "numeric", month: "long", day: "numeric",
+            hour: "2-digit", minute: "2-digit",
+        }),
+        
+        tree_image: base && treeFile ? `${base}/kepek/${encodeURIComponent(treeFile)}` : "",
+        site_url: base ? base + "/" : "",
     };
 
     btn.disabled = true;
